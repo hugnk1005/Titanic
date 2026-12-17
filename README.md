@@ -6,7 +6,10 @@ A Random Forest classifier that predicts which passengers survived the Titanic, 
 
 | Submission | Model | Validation accuracy | Kaggle public score |
 |---|---|---|---|
-| 1 | Random Forest, `max_depth=3`, 7 features | 0.816 | **0.78229** |
+| 1 | Random Forest, `max_depth=3`, 7 features | 0.816 (single split) | **0.78229** |
+| 2 | Random Forest, `max_depth=10`, 7 features | 0.829 (5-fold CV mean) | 0.77272 |
+
+The two public scores differ by only 2 passengers out of about 209 on the public leaderboard. Fold scores vary by up to 9%, so tuning hyperparameters alone gives little reliable gain. The next improvements should come from feature engineering.
 
 ## Approach
 
@@ -50,7 +53,7 @@ Then open `src/main.ipynb` and choose **Restart & Run All**. The notebook writes
 
 ## Next steps
 
-- [ ] Choose hyperparameters with k-fold cross-validation instead of a single split
+- [x] Choose hyperparameters with k-fold cross-validation instead of a single split
 - [ ] Extract titles (Mr, Mrs, Miss, ...) from `Name`
 - [ ] Add a `FamilySize = SibSp + Parch + 1` feature
 - [ ] Add a "has cabin" flag instead of dropping `Cabin` entirely
